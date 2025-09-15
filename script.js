@@ -55,3 +55,10 @@ function displayBooks() {
 }
 
 displayBooks();
+
+const addButton = document.querySelector(".add-book");
+addButton.addEventListener("click", displayForm);
+
+function displayForm() {
+  alert("Hello world");
+}

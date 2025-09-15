@@ -117,3 +117,14 @@ button:hover {
 button:active {
   color: #dddac3;
 }
+
+.add-book {
+  color: #fefae0;
+  font-weight: 600;
+  background-color: #606c38;
+  border: none;
+  padding: 10px;
+  border-radius: 15px;
+  margin-top: 15px;
+  font-size: large;
+}
