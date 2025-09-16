@@ -48,12 +48,14 @@ function displayBook(bookItem) {
 
   let readButton = document.createElement("button");
   readButton.setAttribute("class", "read-button");
+  readButton.setAttribute("onclick", "readBook()");
   readButton.textContent = "Read";
   book.appendChild(readButton);
 
   //Creating the button and adding necessary attributes and content
   let button = document.createElement("button");
   button.setAttribute("class", "delete");
+  button.setAttribute("onclick", "removeBook(this)");
   button.textContent = "Remove";
   book.appendChild(button);
 
@@ -112,4 +114,19 @@ function getFormData() {
   }
 
   formElement.reset();
+}
+
+function removeBook(element) {
+  const idToRemove = element.parentNode.id;
+  for (let i = 0; i < myLibrary.length; i++) {
+    if (myLibrary[i].id === element.parentNode.id) {
+      myLibrary.splice(i, 1);
+      i--;
+    }
+  }
+  document.getElementById(idToRemove).remove();
+}
+
+function readBook() {
+  alert("Hello library");
 }
