@@ -8,6 +8,10 @@ function Book(name, author, pages, read) {
   this.id = crypto.randomUUID();
 }
 
+Book.prototype.changeReadStatus = function () {
+  this.read = !this.read;
+};
+
 function addBookToLibrary(name, author, pages, read) {
   myLibrary.push(new Book(name, author, pages, read));
 }
@@ -48,8 +52,8 @@ function displayBook(bookItem) {
 
   let readButton = document.createElement("button");
   readButton.setAttribute("class", "read-button");
-  readButton.setAttribute("onclick", "readBook()");
-  readButton.textContent = "Read";
+  readButton.setAttribute("onclick", "readBook(this)");
+  readButton.textContent = "Change";
   book.appendChild(readButton);
 
   //Creating the button and adding necessary attributes and content
@@ -121,12 +125,19 @@ function removeBook(element) {
   for (let i = 0; i < myLibrary.length; i++) {
     if (myLibrary[i].id === element.parentNode.id) {
       myLibrary.splice(i, 1);
-      i--;
+      break;
     }
   }
   document.getElementById(idToRemove).remove();
 }
 
-function readBook() {
-  alert("Hello library");
+function readBook(element) {
+  const bookToChange = element.parentNode.id;
+  for (let i = 0; i < myLibrary.length; i++) {
+    if (myLibrary[i].id === element.parentNode.id) {
+      myLibrary[i].changeReadStatus();
+      element.previousSibling.textContent = myLibrary[i].read;
+      break;
+    }
+  }
 }
