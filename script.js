@@ -1,20 +1,22 @@
 const myLibrary = [];
 
-function Book(name, author, pages) {
+function Book(name, author, pages, read) {
   this.name = name;
   this.author = author;
   this.pages = pages;
+  this.read = read;
   this.id = crypto.randomUUID();
 }
 
-function addBookToLibrary(name, author, pages) {
-  myLibrary.push(new Book(name, author, pages));
+function addBookToLibrary(name, author, pages, read) {
+  myLibrary.push(new Book(name, author, pages, read));
 }
 
 //These books are here for testing purposes lol
 
-addBookToLibrary("1984", "George Orwell", 456);
-addBookToLibrary("Post Office", "Charles Bukowski", 216);
+addBookToLibrary("1984", "George Orwell", 456, false);
+addBookToLibrary("Post Office", "Charles Bukowski", 216, true);
+addBookToLibrary("A Mind for Numbers", "Barbara Oakley", 304, false);
 
 function displayBook(bookItem) {
   const container = document.querySelector(".books-list");
@@ -39,6 +41,16 @@ function displayBook(bookItem) {
   pages.textContent = bookItem.pages;
   book.appendChild(pages);
 
+  //Creating some more elements and adding it under the div (This will be fixed later lol)
+  let read = document.createElement("p");
+  read.textContent = bookItem.read;
+  book.appendChild(read);
+
+  let readButton = document.createElement("button");
+  readButton.setAttribute("class", "read-button");
+  readButton.textContent = "Read";
+  book.appendChild(readButton);
+
   //Creating the button and adding necessary attributes and content
   let button = document.createElement("button");
   button.setAttribute("class", "delete");
@@ -56,9 +68,48 @@ function displayBooks() {
 
 displayBooks();
 
+//Display the form
 const addButton = document.querySelector(".add-book");
 addButton.addEventListener("click", displayForm);
+const dialog = document.getElementById("book-dialog");
 
 function displayForm() {
-  alert("Hello world");
+  dialog.showModal();
+}
+
+//Close the form
+const cancelButton = document.getElementById("cancel");
+cancelButton.addEventListener("click", closeFrom);
+
+function closeFrom() {
+  dialog.close();
+}
+
+//Stuff to add the book
+const formElement = document.querySelector("form");
+
+formElement.addEventListener("submit", getFormData);
+
+function getFormData() {
+  var formData = new FormData(formElement);
+
+  var bookName = formData.get("book-name");
+  var bookAuthor = formData.get("book-author");
+  var bookPages = formData.get("book-pages");
+  var bookRead = formData.get("book-read");
+
+  if (bookRead == null) {
+    bookRead = false;
+  } else {
+    bookRead = true;
+  }
+
+  if (bookName.length == 0 || bookAuthor.length == 0 || bookPages.length == 0) {
+    alert("Invalid Form");
+  } else {
+    addBookToLibrary(bookName, bookAuthor, bookPages, bookRead);
+    displayBook(myLibrary[myLibrary.length - 1]);
+  }
+
+  formElement.reset();
 }

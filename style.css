@@ -65,7 +65,7 @@ h1 {
 
 .column-titles {
   display: grid;
-  grid-template-columns: 2fr 2fr 2fr 1fr;
+  grid-template-columns: 2fr 2fr 1fr 1fr 1fr 1fr;
   border-bottom: solid #606c38 1px;
   align-items: center;
   margin-bottom: 15px;
@@ -73,13 +73,15 @@ h1 {
 
 .book {
   display: grid;
-  grid-template-columns: 2fr 2fr 2fr 1fr;
+  grid-template-columns: 2fr 2fr 1fr 1fr 1fr 1fr;
   align-items: center;
   padding: 5px;
 }
 
 .delete,
-.remove-column {
+.read-button,
+.remove-column,
+.read-button-column {
   justify-self: center;
   align-self: center;
 }
@@ -99,7 +101,8 @@ p {
   font-weight: 600;
 }
 
-.delete {
+.delete,
+.read-button {
   font-size: medium;
   color: #fefae0;
   font-weight: 600;
@@ -127,4 +130,26 @@ button:active {
   border-radius: 15px;
   margin-top: 15px;
   font-size: large;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 5px;
+  column-gap: 10px;
+}
+
+#add-button,
+#cancel {
+  font-size: medium;
+  color: #fefae0;
+  font-weight: 600;
+  background-color: #606c38;
+  border-radius: 10px;
+  padding: 5px;
+  border: none;
+}
+
+#cancel {
+  margin-top: 15px;
 }
