@@ -95,9 +95,20 @@ function closeFrom() {
 //Stuff to add the book
 const formElement = document.querySelector("form");
 
-formElement.addEventListener("submit", getFormData);
+formElement.addEventListener("submit", (e) => getFormData(e));
+const authorInput = document.getElementById("book-author");
+authorInput.addEventListener("input", () => {
+  if (authorInput.value == null || authorInput.value == "") {
+    authorInput.setCustomValidity("Author name cannot be left empty!");
+    authorInput.reportValidity();
+  } else {
+    authorInput.setCustomValidity("");
+    authorInput.reportValidity();
+  }
+});
 
-function getFormData() {
+function getFormData(e) {
+  e.preventDefault();
   var formData = new FormData(formElement);
 
   var bookName = formData.get("book-name");
@@ -111,14 +122,16 @@ function getFormData() {
     bookRead = true;
   }
 
-  if (bookName.length == 0 || bookAuthor.length == 0 || bookPages.length == 0) {
-    alert("Invalid Form");
-  } else {
-    addBookToLibrary(bookName, bookAuthor, bookPages, bookRead);
-    displayBook(myLibrary[myLibrary.length - 1]);
+  if (bookAuthor == "" || bookAuthor == null) {
+    authorInput.setCustomValidity("Author name cannot be left empty!");
+    authorInput.reportValidity();
+    return;
   }
 
+  addBookToLibrary(bookName, bookAuthor, bookPages, bookRead);
+  displayBook(myLibrary[myLibrary.length - 1]);
   formElement.reset();
+  dialog.close();
 }
 
 function removeBook(element) {
